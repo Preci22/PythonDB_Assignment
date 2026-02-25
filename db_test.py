@@ -1,0 +1,22 @@
+import sqlite3
+con = sqlite3.connect("StudentRecords.db")
+cur = con.cursor()
+#cur.execute("CREATE TABLE students (id INTEGAR PRIMARY KEY, name TEXT, age TEXT, major TEXT)")
+#cur.execute("INSERT INTO students VALUES (1,'Anna Smith',20,'Journalism')")
+#cur.execute("INSERT INTO students VALUES (2,'Billy Jones',22,'Environmental Science')")
+#cur.execute("INSERT INTO students VALUES(3,'Blarie Jackson',19,'English')")
+#cur.execute("INSERT INTO students VALUES (4,'Clark Brown',23,'Engineering')")
+#cur.execute("INSERT INTO students VALUES (5,'Baliee Anderson',21,'Chemistry')")
+con.commit()
+cur.execute("SELECT name, age,major FROM students")
+rows = cur.fetchall()
+for r in rows: 
+    print (r)
+
+choice = input("Do you want to add a new student? (yes/no):")
+name = input( "Enter the student's name: ")
+age =int(input("Enter the student's age:"))
+major = input("Enter the student's major:")
+cur.execute("INSERT INTO students (name, age, major) VALUES (?,?,?)", (name,age,major))
+con.commit()
+print("You're successfully added students to the databate!")
